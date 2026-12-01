@@ -5,6 +5,11 @@
   font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 
   .recap-top-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
     margin-bottom: 1.25rem;
 
     .btn-back {
@@ -24,6 +29,33 @@
       &:hover {
         background-color: #e2e8f0;
         color: #0f172a;
+      }
+    }
+
+    .btn-fav-recap {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.5rem 1rem;
+      background-color: #ffffff;
+      color: #475569;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+
+      &:hover {
+        background-color: #fffbeb;
+        border-color: #f59e0b;
+        color: #b45309;
+      }
+
+      &.active {
+        background-color: #fef3c7;
+        border-color: #f59e0b;
+        color: #b45309;
       }
     }
   }

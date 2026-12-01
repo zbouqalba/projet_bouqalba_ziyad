@@ -1,9 +1,13 @@
 import { ChangeDetectionStrategy, Component, computed, EventEmitter, inject, OnInit, Output, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
+import { Store } from '@ngxs/store';
 import { PollutionService } from '../services/Pollution/pollution-service';
 import { PollutionLevelPipe } from '../pipes/pollution-level.pipe';
 import { HighlightPollutionDirective } from '../directives/highlight-pollution.directive';
+import { FavoritesState } from '../app/core/states/favorites/favorites.state';
+import { RemoveFavorite, ToggleFavorite } from '../app/core/states/favorites/favorites.actions';
+import { ToastService } from '../services/Toast/toast.service';
 import type { PollutionData } from '../types/types';
 
 @Component({
@@ -17,6 +21,10 @@ import type { PollutionData } from '../types/types';
 export class PollutionList implements OnInit {
   private pollutionService = inject(PollutionService);
   private router = inject(Router);
+  private store = inject(Store);
+  private toastService = inject(ToastService);
+
+  private isFavoriteSelector = this.store.selectSignal(FavoritesState.isFavorite);
 
   pollutions = signal<PollutionData[]>([]);
   searchTerm = signal<string>('');
@@ -60,10 +68,21 @@ export class PollutionList implements OnInit {
     });
   }
 
+  isFavorite(id: number): boolean {
+    return this.isFavoriteSelector()(id);
+  }
+
+  onToggleFavorite(pollution: PollutionData): void {
+    const alreadyFav = this.isFavorite(pollution.id);
+    this.store.dispatch(new ToggleFavorite(pollution));
+    this.toastService.show(alreadyFav ? 'Retiré des favoris' : 'Ajouté aux favoris ★');
+  }
+
   deletePollution(id: number): void {
     this.pollutionService.deletePollution(id).subscribe({
       next: () => {
         this.pollutions.update((items) => items.filter((p) => p.id !== id));
+        this.store.dispatch(new RemoveFavorite(id));
       },
       error: (err) => {
         console.error('Erreur lors de la suppression', err);

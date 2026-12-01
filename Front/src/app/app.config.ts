@@ -6,6 +6,7 @@ import { withNgxsStoragePlugin } from '@ngxs/storage-plugin';
 
 import { routes } from './app.routes';
 import { AuthState } from '../states/auth/auth.state';
+import { FavoritesState } from './core/states/favorites/favorites.state';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -13,8 +14,10 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes),
     provideHttpClient(),
     provideStore(
-      [AuthState],
-      withNgxsStoragePlugin({ keys: ['auth'] }) // Persistance localStorage
+      [FavoritesState, AuthState],
+      withNgxsStoragePlugin({
+        keys: ['favorites', 'auth'],
+      })
     ),
   ],
 };

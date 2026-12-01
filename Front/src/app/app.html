@@ -9,6 +9,14 @@
       Pollutions
     </a>
     <a
+      routerLink="/favoris"
+      routerLinkActive="active"
+      class="nav-item"
+    >
+      Favoris
+      <span class="fav-badge" [class.has-items]="favoritesCount() > 0">{{ favoritesCount() }}</span>
+    </a>
+    <a
       routerLink="/users"
       routerLinkActive="active"
       class="nav-item"
@@ -31,3 +39,7 @@
 <main class="main-container">
   <router-outlet></router-outlet>
 </main>
+
+@if (toastMessage(); as msg) {
+  <div class="toast-notification" role="status" aria-live="polite">{{ msg }}</div>
+}

@@ -11,6 +11,8 @@ export type PollutionData = {
     photo?: string | null;
 }
 
+export type Pollution = PollutionData;
+
 export type UserData = {
     id?: number;
     login: string;

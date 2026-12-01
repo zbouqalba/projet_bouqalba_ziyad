@@ -1,6 +1,16 @@
 <div class="recap-container">
   <div class="recap-top-actions">
     <button type="button" class="btn-back" (click)="onBackToList()">← Retour à la liste</button>
+    @if (pollution(); as item) {
+      <button
+        type="button"
+        class="btn-fav-recap"
+        [class.active]="isFavorite(item.id)"
+        (click)="onToggleFavorite(item)"
+      >
+        {{ isFavorite(item.id) ? '★ Retirer des favoris' : '☆ Ajouter aux favoris' }}
+      </button>
+    }
   </div>
 
   <h2>Détail de la Pollution</h2>
