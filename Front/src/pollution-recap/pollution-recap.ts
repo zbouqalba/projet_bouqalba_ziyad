@@ -14,9 +14,13 @@ import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { EMPTY, switchMap } from 'rxjs';
+import { Store } from '@ngxs/store';
 import { PollutionService } from '../services/Pollution/pollution-service';
 import { PollutionLevelPipe } from '../pipes/pollution-level.pipe';
 import { HighlightPollutionDirective } from '../directives/highlight-pollution.directive';
+import { FavoritesState } from '../app/core/states/favorites/favorites.state';
+import { ToggleFavorite } from '../app/core/states/favorites/favorites.actions';
+import { ToastService } from '../services/Toast/toast.service';
 import type { PollutionData } from '../types/types';
 
 @Component({
@@ -32,6 +36,10 @@ export class PollutionRecap implements OnInit {
   private router = inject(Router);
   private pollutionService = inject(PollutionService);
   private destroyRef = inject(DestroyRef);
+  private store = inject(Store);
+  private toastService = inject(ToastService);
+
+  private isFavoriteSelector = this.store.selectSignal(FavoritesState.isFavorite);
 
   private inputData = signal<PollutionData | null>(null);
   private routeData = signal<PollutionData | null>(null);
@@ -69,6 +77,16 @@ export class PollutionRecap implements OnInit {
           console.error('Erreur lors de la récupération des détails de la pollution', err);
         },
       });
+  }
+
+  isFavorite(id: number): boolean {
+    return this.isFavoriteSelector()(id);
+  }
+
+  onToggleFavorite(pollution: PollutionData): void {
+    const alreadyFav = this.isFavorite(pollution.id);
+    this.store.dispatch(new ToggleFavorite(pollution));
+    this.toastService.show(alreadyFav ? 'Retiré des favoris' : 'Ajouté aux favoris ★');
   }
 
   onBackToList(): void {

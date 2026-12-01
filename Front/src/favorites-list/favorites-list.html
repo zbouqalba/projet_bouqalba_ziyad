@@ -1,0 +1,73 @@
+<div class="favorites-list-container">
+    <div class="list-header">
+        <div class="header-titles">
+            <h1>Mes Favoris</h1>
+            <p class="subtitle">
+                {{ count() }} signalement{{ count() > 1 ? 's' : '' }} épinglé{{ count() > 1 ? 's' : '' }}
+            </p>
+        </div>
+        @if (count() > 0) {
+        <button type="button" class="btn-clear-favorites" (click)="onClearAll()">
+            Vider tous mes favoris
+        </button>
+        }
+    </div>
+
+    <div class="cards-grid">
+        @for (pollution of favorites(); track pollution.id) {
+        <div class="pollution-card" [appHighlightPollution]="pollution.niveau">
+            @if (pollution.photo) {
+            <div class="card-image-wrap">
+                <img [src]="pollution.photo" alt="Photo de la pollution" class="card-image">
+            </div>
+            }
+
+            <div class="card-body">
+                <div class="card-title-row">
+                    <h2>{{ pollution.title }}</h2>
+                    <span class="badge">{{ pollution.typePollution }}</span>
+                </div>
+
+                <p class="description">{{ pollution.description }}</p>
+
+                <div class="info-list">
+                    <div class="info-item">
+                        <span class="info-label">Dangerosité :</span>
+                        <span class="info-value">
+                            {{ pollution.niveau | pollutionLevel }} ({{ pollution.niveau ?? 0 }})
+                        </span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Date :</span>
+                        <span class="info-value">{{ pollution.date }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Lieu :</span>
+                        <span class="info-value">{{ pollution.lieu }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Latitude :</span>
+                        <span class="info-value">{{ pollution.latitude }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Longitude :</span>
+                        <span class="info-value">{{ pollution.longitude }}</span>
+                    </div>
+                </div>
+
+                <div class="card-actions">
+                    <button class="btn-detail" type="button" (click)="onViewDetail(pollution.id)">Détails</button>
+                    <button class="btn-remove-fav" type="button" (click)="onRemoveFavorite(pollution.id)">
+                        ★ Retirer des favoris
+                    </button>
+                </div>
+            </div>
+        </div>
+        } @empty {
+        <div class="empty-state">
+            <p>Aucun favori enregistré</p>
+            <a routerLink="/pollutions" class="btn-browse">Parcourir les pollutions</a>
+        </div>
+        }
+    </div>
+</div>

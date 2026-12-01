@@ -22,6 +22,7 @@
     .nav-item {
       display: inline-flex;
       align-items: center;
+      gap: 0.45rem;
       text-decoration: none;
       padding: 0.5rem 1rem;
       border: 1px solid transparent;
@@ -43,6 +44,27 @@
         color: #0f172a;
         border-color: #cbd5e1;
         font-weight: 600;
+      }
+
+      .fav-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 1.35rem;
+        height: 1.35rem;
+        padding: 0 0.4rem;
+        border-radius: 9999px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        background: #e2e8f0;
+        color: #475569;
+        transition: all 0.2s ease;
+
+        &.has-items {
+          background: #fef3c7;
+          color: #b45309;
+          border: 1px solid #f59e0b;
+        }
       }
     }
   }
@@ -84,4 +106,30 @@
   align-items: flex-start;
   padding: 2rem 1.5rem;
   box-sizing: border-box;
+}
+
+.toast-notification {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 1000;
+  padding: 0.75rem 1.25rem;
+  background: #0f172a;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border-radius: 10px;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+  animation: toast-slide-in 0.2s ease-out;
+}
+
+@keyframes toast-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

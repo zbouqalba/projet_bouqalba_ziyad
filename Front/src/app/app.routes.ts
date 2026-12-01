@@ -28,6 +28,12 @@ export const routes: Routes = [
       import('../pollution.routes').then((m) => m.POLLUTION_ROUTES),
   },
   {
+    path: 'favoris',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('../favorites-list/favorites-list').then((m) => m.FavoritesList),
+  },
+  {
     path: 'users',
     canActivate: [authGuard],
     loadComponent: () =>

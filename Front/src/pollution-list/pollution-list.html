@@ -55,7 +55,19 @@
             <div class="card-body">
                 <div class="card-title-row">
                     <h2>{{ pollution.title }}</h2>
-                    <span class="badge">{{ pollution.typePollution }}</span>
+                    <div class="card-header-badges">
+                        <span class="badge">{{ pollution.typePollution }}</span>
+                        <button
+                            type="button"
+                            class="btn-fav-toggle"
+                            [class.active]="isFavorite(pollution.id)"
+                            (click)="onToggleFavorite(pollution)"
+                            [attr.aria-label]="isFavorite(pollution.id) ? 'Retirer des favoris' : 'Ajouter aux favoris'"
+                            [title]="isFavorite(pollution.id) ? 'Retirer des favoris' : 'Ajouter aux favoris'"
+                        >
+                            {{ isFavorite(pollution.id) ? '★ Favori' : '☆ Favoris' }}
+                        </button>
+                    </div>
                 </div>
 
                 <p class="description">{{ pollution.description }}</p>
